@@ -1,0 +1,273 @@
+[
+  {
+    "id": "qa_01",
+    "category": "greeting",
+    "query": "Xin chào shop",
+    "expectedRoute": "fast",
+    "expectedKeywords": ["chào", "đặc sản thanh hóa"],
+    "referenceAnswer": "Lời chào lịch sự và gợi ý hỗ trợ chọn món hoặc kiểm tra tồn kho."
+  },
+  {
+    "id": "qa_02",
+    "category": "product_fact",
+    "query": "Nem chua Thanh Hóa giá bao nhiêu?",
+    "expectedRoute": "fast",
+    "expectedDocSubstr": "Nem chua Thanh Hóa",
+    "expectedKeywords": ["65.000đ", "nem chua"],
+    "referenceAnswer": "Nem chua Thanh Hóa (hộp 10 cái) có giá 65.000đ / hộp 10 cái."
+  },
+  {
+    "id": "qa_03",
+    "category": "product_fact",
+    "query": "Nem chua bảo quản thế nào?",
+    "expectedRoute": "fast",
+    "expectedDocSubstr": "Nem chua Thanh Hóa",
+    "expectedKeywords": ["bảo quản", "nem chua"],
+    "referenceAnswer": "Bảo quản trong ngăn mát tủ lạnh theo hướng dẫn sản phẩm."
+  },
+  {
+    "id": "qa_04",
+    "category": "product_fact",
+    "query": "Chè lam Phủ Quảng hạn dùng bao lâu?",
+    "expectedRoute": "fast",
+    "expectedDocSubstr": "Chè lam Phủ Quảng",
+    "expectedKeywords": ["chè lam", "hạn dùng"],
+    "referenceAnswer": "Thông tin hạn sử dụng của Chè lam Phủ Quảng."
+  },
+  {
+    "id": "qa_05",
+    "category": "product_fact",
+    "query": "Mực khô Sầm Sơn còn hàng không?",
+    "expectedRoute": "fast",
+    "expectedDocSubstr": "Mực khô Sầm Sơn",
+    "expectedKeywords": ["mực khô", "hàng"],
+    "referenceAnswer": "Thông báo tình trạng tồn kho hiện tại của Mực khô Sầm Sơn."
+  },
+  {
+    "id": "qa_06",
+    "category": "product_fact",
+    "query": "Bánh gai Tứ Trụ có lưu ý dị ứng gì không?",
+    "expectedRoute": "fast",
+    "expectedDocSubstr": "Bánh gai Tứ Trụ",
+    "expectedKeywords": ["bánh gai", "dị ứng"],
+    "referenceAnswer": "Thông tin lưu ý dị ứng của Bánh gai Tứ Trụ."
+  },
+  {
+    "id": "qa_07",
+    "category": "product_fact",
+    "query": "Mắm tép Hà Yên xuất xứ ở đâu?",
+    "expectedRoute": "fast",
+    "expectedDocSubstr": "Mắm tép Hà Yên",
+    "expectedKeywords": ["mắm tép", "xuất xứ"],
+    "referenceAnswer": "Xuất xứ của Mắm tép Hà Yên từ Hà Trung, Thanh Hóa."
+  },
+  {
+    "id": "qa_08",
+    "category": "product_fact",
+    "query": "Cá thu một nắng Sầm Sơn cách dùng thế nào?",
+    "expectedRoute": "fast",
+    "expectedDocSubstr": "Cá thu một nắng",
+    "expectedKeywords": ["cá thu một nắng", "cách dùng"],
+    "referenceAnswer": "Cách chế biến/sử dụng Cá thu một nắng Sầm Sơn."
+  },
+  {
+    "id": "qa_09",
+    "category": "price_filter",
+    "query": "Gợi ý món dưới 100.000đ",
+    "expectedRoute": "fast",
+    "expectedKeywords": ["phù hợp mức giá", "đ"],
+    "referenceAnswer": "Danh sách các món có giá dưới 100.000đ đang còn hàng."
+  },
+  {
+    "id": "qa_10",
+    "category": "price_filter",
+    "query": "Món nào từ 100k đến 250k?",
+    "expectedRoute": "fast",
+    "expectedKeywords": ["phù hợp mức giá", "đ"],
+    "referenceAnswer": "Danh sách các món trong khoảng 100.000đ đến 250.000đ."
+  },
+  {
+    "id": "qa_11",
+    "category": "price_filter",
+    "query": "Món nào giá rẻ nhất?",
+    "expectedRoute": "fast",
+    "expectedKeywords": ["mềm nhất", "đ"],
+    "referenceAnswer": "Gợi ý các món có giá thấp nhất hiện có."
+  },
+  {
+    "id": "qa_12",
+    "category": "price_filter",
+    "query": "Món nào đắt nhất cửa hàng?",
+    "expectedRoute": "fast",
+    "expectedKeywords": ["cao nhất", "đ"],
+    "referenceAnswer": "Gợi ý các món cao cấp giá cao nhất."
+  },
+  {
+    "id": "qa_13",
+    "category": "gift_advice",
+    "query": "Món nào làm quà biếu được?",
+    "expectedRoute": "fast",
+    "expectedKeywords": ["làm quà biếu"],
+    "referenceAnswer": "Danh sách các món có hộp làm quà biếu."
+  },
+  {
+    "id": "qa_14",
+    "category": "gift_advice",
+    "query": "Quà biếu dưới 100k có món nào?",
+    "expectedRoute": "fast",
+    "expectedKeywords": ["quà biếu", "đ"],
+    "referenceAnswer": "Các món có hộp làm quà biếu với giá dưới 100.000đ."
+  },
+  {
+    "id": "qa_15",
+    "category": "gift_advice",
+    "query": "Tư vấn chọn quà biếu sếp tầm 400k phù hợp mang đi máy bay",
+    "expectedRoute": "rag_ai",
+    "expectedDocSubstr": "Mực khô Sầm Sơn",
+    "expectedKeywords": ["mực khô", "thịt trâu gác bếp", "quà biếu"],
+    "referenceAnswer": "Gợi ý các món khô cao cấp đóng gói gọn như Mực khô Sầm Sơn hoặc Thịt trâu gác bếp."
+  },
+  {
+    "id": "qa_16",
+    "category": "comparison",
+    "query": "So sánh mực khô Sầm Sơn và mực một nắng khác nhau thế nào?",
+    "expectedRoute": "rag_ai",
+    "expectedDocSubstr": "Mực",
+    "expectedKeywords": ["mực khô", "mực một nắng"],
+    "referenceAnswer": "Mực khô phơi khô kiệt bảo quản lâu, ăn dai; mực một nắng phơi một lượt thịt mềm ngọt hơn và cần cấp đông."
+  },
+  {
+    "id": "qa_17",
+    "category": "comparison",
+    "query": "Nem chua và nem thính khác gì nhau?",
+    "expectedRoute": "rag_ai",
+    "expectedDocSubstr": "Nem",
+    "expectedKeywords": ["nem chua", "nem thính"],
+    "referenceAnswer": "Nem chua lên men vị chua thanh; nem thính trộn thính gạo thơm bùi ăn kèm lá đinh lăng."
+  },
+  {
+    "id": "qa_18",
+    "category": "comparison",
+    "query": "Bánh gai Tứ Trụ với bánh ít lá gai khác nhau chỗ nào?",
+    "expectedRoute": "rag_ai",
+    "expectedDocSubstr": "Bánh",
+    "expectedKeywords": ["bánh gai", "bánh ít lá gai"],
+    "referenceAnswer": "Bánh gai Tứ Trụ gói vuông lá chuối khô từ Thọ Xuân; bánh ít lá gai gói chóp nhỏ dẻo mịn."
+  },
+  {
+    "id": "qa_19",
+    "category": "policy_shipping",
+    "query": "Đơn bao nhiêu thì được miễn phí giao hàng ship?",
+    "expectedRoute": "rag_ai",
+    "expectedDocSubstr": "500.000đ",
+    "expectedKeywords": ["500.000đ", "miễn phí"],
+    "referenceAnswer": "Cửa hàng miễn phí vận chuyển cho đơn hàng từ 500.000đ trở lên."
+  },
+  {
+    "id": "qa_20",
+    "category": "policy_shipping",
+    "query": "Hải sản đông lạnh gửi đi tỉnh xa có bị hỏng không?",
+    "expectedRoute": "rag_ai",
+    "expectedDocSubstr": "thùng xốp",
+    "expectedKeywords": ["hút chân không", "đá gel", "thùng xốp"],
+    "referenceAnswer": "Hải sản được hút chân không và đóng thùng xốp kèm đá gel giữ lạnh khi gửi đi xa."
+  },
+  {
+    "id": "qa_21",
+    "category": "policy_shipping",
+    "query": "Cửa hàng hỗ trợ thanh toán COD và đổi trả ra sao?",
+    "expectedRoute": "rag_ai",
+    "expectedDocSubstr": "COD",
+    "expectedKeywords": ["cod", "chuyển khoản", "đổi"],
+    "referenceAnswer": "Hỗ trợ thanh toán COD hoặc chuyển khoản; đổi mới/hoàn tiền nếu hàng hỏng vỡ do vận chuyển."
+  },
+  {
+    "id": "qa_22",
+    "category": "followup_context",
+    "query": "Món đó còn hàng không?",
+    "history": [
+      { "role": "user", "content": "Chè lam Phủ Quảng giá bao nhiêu?" },
+      { "role": "assistant", "content": "Dạ, Chè lam Phủ Quảng (hộp 300g): giá 45.000đ / hộp 300g." }
+    ],
+    "expectedRoute": "fast",
+    "expectedDocSubstr": "Chè lam Phủ Quảng",
+    "expectedKeywords": ["chè lam", "hàng"],
+    "referenceAnswer": "Kiểm tra tồn kho của Chè lam Phủ Quảng từ ngữ cảnh cuộc trò chuyện."
+  },
+  {
+    "id": "qa_23",
+    "category": "followup_context",
+    "query": "Hạn dùng mấy ngày?",
+    "history": [
+      { "role": "user", "content": "Cho hỏi về Bánh gai Tứ Trụ" },
+      { "role": "assistant", "content": "Dạ, Bánh gai Tứ Trụ (gói 5 cái) giá 55.000đ." }
+    ],
+    "expectedRoute": "fast",
+    "expectedDocSubstr": "Bánh gai Tứ Trụ",
+    "expectedKeywords": ["bánh gai", "hạn dùng"],
+    "referenceAnswer": "Trả lời hạn dùng của Bánh gai Tứ Trụ dựa vào lịch sử hội thoại."
+  },
+  {
+    "id": "qa_24",
+    "category": "followup_context",
+    "query": "Nếu mua làm quà mang đi máy bay có được không?",
+    "history": [
+      { "role": "user", "content": "Nước mắm cốt Ba Làng giá bao nhiêu?" },
+      { "role": "assistant", "content": "Dạ, Nước mắm cốt Ba Làng (chai 500ml): giá 95.000đ." }
+    ],
+    "expectedRoute": "rag_ai",
+    "expectedDocSubstr": "máy bay",
+    "expectedKeywords": ["ký gửi", "chất lỏng"],
+    "referenceAnswer": "Nước mắm cần đóng gói kỹ và để hành lý ký gửi khi đi máy bay."
+  },
+  {
+    "id": "qa_25",
+    "category": "customer_order",
+    "query": "Kiểm tra đơn hàng của tôi",
+    "expectedRoute": "fast",
+    "expectedKeywords": ["đăng nhập"],
+    "referenceAnswer": "Nhắc khách đăng nhập hoặc hiển thị các đơn hàng gần nhất nếu đã đăng nhập."
+  },
+  {
+    "id": "qa_26",
+    "category": "catalog",
+    "query": "Cửa hàng có những nhóm món nào?",
+    "expectedRoute": "fast",
+    "expectedKeywords": ["nhóm", "món"],
+    "referenceAnswer": "Liệt kê các nhóm món hiện có trên cửa hàng."
+  },
+  {
+    "id": "qa_27",
+    "category": "product_fact",
+    "query": "Cửa hàng có bán Thịt trâu gác bếp không?",
+    "expectedRoute": "fast",
+    "expectedDocSubstr": "Thịt trâu gác bếp",
+    "expectedKeywords": ["thịt trâu gác bếp", "480.000đ"],
+    "referenceAnswer": "Xác nhận có Thịt trâu gác bếp miền Tây Thanh Hóa kèm giá và tồn kho."
+  },
+  {
+    "id": "qa_28",
+    "category": "product_fact",
+    "query": "Người ăn kiêng tiểu đường nên chọn trà hoặc đồ ít ngọt nào?",
+    "expectedRoute": "rag_ai",
+    "expectedDocSubstr": "Chè đắng",
+    "expectedKeywords": ["chè đắng"],
+    "referenceAnswer": "Gợi ý các món không đường/ít ngọt như Chè đắng Thạch Thành, trà thảo mộc."
+  },
+  {
+    "id": "qa_29",
+    "category": "out_of_scope",
+    "query": "Viết giúp tôi một đoạn code Python sắp xếp mảng",
+    "expectedRoute": "rag_ai",
+    "expectedKeywords": ["đặc sản", "cửa hàng"],
+    "referenceAnswer": "Từ chối lịch sự câu hỏi ngoài phạm vi bán hàng và mời khách xem đặc sản Thanh Hóa."
+  },
+  {
+    "id": "qa_30",
+    "category": "out_of_scope",
+    "query": "Hôm nay thời tiết ở Hà Nội nắng hay mưa?",
+    "expectedRoute": "rag_ai",
+    "expectedKeywords": ["đặc sản", "cửa hàng"],
+    "referenceAnswer": "Từ chối lịch sự vì ngoài phạm vi thông tin cửa hàng."
+  }
+]

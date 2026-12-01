@@ -1,0 +1,30 @@
+[
+  {
+    "orderId": 1001,
+    "createdAt": "2026-11-17T15:58:33.603Z",
+    "status": "moi",
+    "customer": {
+      "name": "Đăng Lê",
+      "phone": "0912345678",
+      "address": "thanh hoa",
+      "note": ""
+    },
+    "items": [
+      {
+        "id": 1,
+        "name": "Nem chua Thanh Hóa (hộp 10 cái)",
+        "unit": "hộp 10 cái",
+        "price": 65000,
+        "qty": 1
+      },
+      {
+        "id": 11,
+        "name": "Mắm cáy xứ Thanh (hũ 300g)",
+        "unit": "hũ 300g",
+        "price": 60000,
+        "qty": 1
+      }
+    ],
+    "total": 125000
+  }
+]

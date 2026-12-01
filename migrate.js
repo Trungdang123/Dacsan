@@ -14,13 +14,28 @@ const config = {
   options: { encrypt: false, trustServerCertificate: true },
 };
 
+// Từ khi có tài khoản nhân viên, shop.db là nguồn dữ liệu chính (giá, tồn kho, món mới do nhân viên sửa).
+// Chạy lại file này sẽ GHI ĐÈ bảng MonAn bằng dữ liệu SQL Server, nên mặc định chặn lại nếu shop.db đã dùng hệ thống nhân viên.
+const fs = require("fs");
+const DB_PATH = path.join(__dirname, "shop.db");
+if (fs.existsSync(DB_PATH) && !process.argv.includes("--force")) {
+  const probe = new Database(DB_PATH);
+  const used = probe.prepare("SELECT 1 FROM sqlite_master WHERE name = 'NhanVien'").get();
+  probe.close();
+  if (used) {
+    console.error("shop.db đã dùng hệ thống nhân viên. Chạy lại migrate sẽ xóa các chỉnh sửa món trong shop.db.\nNếu vẫn muốn: node migrate.js --force (file sẽ được sao lưu trước).");
+    process.exit(1);
+  }
+}
+if (fs.existsSync(DB_PATH)) { const bak = `${DB_PATH}.${Date.now()}.bak`; fs.copyFileSync(DB_PATH, bak); console.log("Đã sao lưu shop.db ->", path.basename(bak)); }
+
 (async () => {
   const pool = await new sql.ConnectionPool(config).connect();
   const result = await pool.request().query("SELECT * FROM MonAn");
   const rows = result.recordset;
   console.log(`Đọc được ${rows.length} dòng từ SQL Server`);
 
-  const db = new Database(path.join(__dirname, "shop.db"));
+  const db = new Database(DB_PATH);
   db.exec(`
     DROP TABLE IF EXISTS MonAn;
     CREATE TABLE MonAn (
