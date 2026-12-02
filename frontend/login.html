@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng nhập · Đặc sản Thanh Hóa</title>
+  <link rel="stylesheet" href="main.css">
+  <link rel="stylesheet" href="login.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+</head>
+<body class="login-page">
+  <div class="login-wrap">
+    <aside class="login-side">
+      <a class="brand" href="index.html"><span class="logo">TH</span>
+        <span class="brand-text"><span class="brand-name">Đặc sản Thanh Hóa</span><span class="brand-sub">Hương vị xứ Thanh</span></span></a>
+      <h1>Chào mừng bạn trở lại</h1>
+      <p>Khách hàng đăng nhập để đặt hàng nhanh và xem lại đơn của mình. Nhân viên đăng nhập để quản lý kho, đơn hàng và món ăn.</p>
+      <ul>
+        <li><i class="ti ti-truck-delivery"></i> Theo dõi trạng thái đơn hàng</li>
+        <li><i class="ti ti-address-book"></i> Lưu sẵn thông tin nhận hàng</li>
+        <li><i class="ti ti-gift"></i> Ưu đãi cho khách thân thiết</li>
+      </ul>
+    </aside>
+
+    <main class="login-card">
+      <div id="already" class="already" hidden></div>
+
+      <div class="seg" role="tablist" aria-label="Loại tài khoản">
+        <button type="button" role="tab" class="on" data-role="khachhang" aria-selected="true"><i class="ti ti-user"></i> Khách hàng</button>
+        <button type="button" role="tab" data-role="nhanvien" aria-selected="false"><i class="ti ti-id-badge-2"></i> Nhân viên</button>
+      </div>
+
+      <form id="login-form" novalidate>
+        <h2 id="login-title">Đăng nhập khách hàng</h2>
+        <div class="field"><label for="l-user" id="l-user-label">Số điện thoại hoặc email</label>
+          <input id="l-user" autocomplete="username" placeholder="09xxxxxxxx"><span class="msg-err"></span></div>
+        <div class="field"><label for="l-pass">Mật khẩu</label>
+          <div class="pw"><input id="l-pass" type="password" autocomplete="current-password"><button type="button" class="pw-toggle" aria-label="Hiện mật khẩu"><i class="ti ti-eye"></i></button></div>
+          <span class="msg-err"></span></div>
+        <div class="row">
+          <label class="check"><input type="checkbox" id="l-remember"> Ghi nhớ đăng nhập</label>
+          <button type="button" class="link" id="forgot">Quên mật khẩu?</button>
+        </div>
+        <p id="forgot-info" class="info" hidden></p>
+        <p id="login-err" class="form-err" role="alert" hidden></p>
+        <button class="btn-main wide" type="submit">Đăng nhập</button>
+        <p class="switch" id="to-register-wrap">Chưa có tài khoản? <button type="button" class="link" id="to-register">Đăng ký ngay</button></p>
+      </form>
+
+      <form id="reg-form" novalidate hidden>
+        <h2>Đăng ký tài khoản khách hàng</h2>
+        <div class="field"><label for="r-name">Họ và tên</label><input id="r-name" autocomplete="name"><span class="msg-err"></span></div>
+        <div class="field"><label for="r-phone">Số điện thoại</label><input id="r-phone" inputmode="tel" autocomplete="tel" placeholder="09xxxxxxxx"><span class="msg-err"></span></div>
+        <div class="field"><label for="r-email">Email (không bắt buộc)</label><input id="r-email" type="email" autocomplete="email"><span class="msg-err"></span></div>
+        <div class="field"><label for="r-addr">Địa chỉ nhận hàng (không bắt buộc)</label><input id="r-addr" autocomplete="street-address"></div>
+        <div class="field"><label for="r-pass">Mật khẩu (từ 6 ký tự)</label><input id="r-pass" type="password" autocomplete="new-password"><span class="msg-err"></span></div>
+        <div class="field"><label for="r-pass2">Nhập lại mật khẩu</label><input id="r-pass2" type="password" autocomplete="new-password"><span class="msg-err"></span></div>
+        <p id="reg-err" class="form-err" role="alert" hidden></p>
+        <button class="btn-main wide" type="submit">Tạo tài khoản</button>
+        <p class="switch">Đã có tài khoản? <button type="button" class="link" id="to-login">Đăng nhập</button></p>
+      </form>
+
+      <a class="back-shop" href="index.html"><i class="ti ti-arrow-left"></i> Về cửa hàng</a>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="common.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

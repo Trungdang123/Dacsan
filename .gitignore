@@ -1,0 +1,15 @@
+# Thư viện cài đặt & file môi trường nhạy cảm
+node_modules/
+**/node_modules/
+.env
+**/.env
+
+# File tạm runtime của SQLite WAL & sao lưu
+*.db-wal
+*.db-shm
+*.bak
+
+# File cấu hình IDE / OS
+.vs/
+.DS_Store
+Thumbs.db

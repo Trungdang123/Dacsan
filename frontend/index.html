@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đặc sản Thanh Hóa</title>
+  <link rel="stylesheet" href="main.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="#" id="brand-home" aria-label="Về trang chủ">
+      <span class="logo">TH</span>
+      <span class="brand-text">
+        <span class="brand-name">Đặc sản Thanh Hóa</span>
+        <span class="brand-sub">Hương vị xứ Thanh</span>
+      </span>
+    </a>
+    <label class="search-wrap">
+      <i class="ti ti-search" aria-hidden="true"></i>
+      <input id="search" class="search" type="search" placeholder="Tìm nem chua, chè lam, mực khô..." autocomplete="off">
+    </label>
+    <div class="head-actions">
+      <div id="account" class="account"></div>
+      <button id="fav-toggle" class="icon-btn" aria-label="Chỉ xem món yêu thích" title="Món yêu thích">
+        <i class="ti ti-heart" aria-hidden="true"></i><span id="fav-count" class="badge" hidden>0</span>
+      </button>
+      <button id="cart-open" class="icon-btn cart-btn" aria-label="Mở giỏ hàng">
+        <i class="ti ti-shopping-cart" aria-hidden="true"></i>
+        <span class="cart-label">Giỏ hàng</span>
+        <span id="cart-count" class="badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="perks">
+    <span><i class="ti ti-truck-delivery" aria-hidden="true"></i> Giao hàng toàn quốc</span>
+    <span><i class="ti ti-shield-check" aria-hidden="true"></i> Nguồn gốc rõ ràng</span>
+    <span><i class="ti ti-gift" aria-hidden="true"></i> Có hộp làm quà biếu</span>
+  </div>
+
+  <main class="container">
+    <section id="hero" class="hero">
+      <div class="hero-text">
+        <p class="hero-eyebrow">Quà quê xứ Thanh</p>
+        <h1>Hương vị quê hương, gửi trọn đến mọi nhà</h1>
+        <p class="hero-desc">Từ nem chua, chè lam đến hải sản khô Sầm Sơn. Chọn theo nhóm món cho nhanh.</p>
+        <button id="hero-all" class="btn-gold">Xem tất cả món</button>
+      </div>
+      <div class="hero-art" aria-hidden="true"><i class="ti ti-bowl"></i></div>
+    </section>
+
+    <nav id="chips" class="chips" aria-label="Nhóm món"></nav>
+
+    <div class="toolbar">
+      <div class="filters" id="filters">
+        <button class="chip" data-filter="gift"><i class="ti ti-gift" aria-hidden="true"></i>Làm quà biếu</button>
+        <button class="chip" data-filter="under100"><i class="ti ti-coin" aria-hidden="true"></i>Dưới 100.000đ</button>
+        <button class="chip" data-filter="instock"><i class="ti ti-package" aria-hidden="true"></i>Còn hàng</button>
+      </div>
+      <label class="sort">
+        <span>Sắp xếp</span>
+        <select id="sort">
+          <option value="default">Mặc định</option>
+          <option value="asc">Giá thấp đến cao</option>
+          <option value="desc">Giá cao đến thấp</option>
+          <option value="name">Tên A-Z</option>
+        </select>
+      </label>
+    </div>
+
+    <p id="result-info" class="result-info" aria-live="polite"></p>
+    <div id="product-list"></div>
+  </main>
+
+  <footer class="footer">Đặc sản Thanh Hóa · Hương vị xứ Thanh gửi đến mọi nhà</footer>
+
+  <button id="to-top" class="to-top" aria-label="Lên đầu trang" hidden><i class="ti ti-arrow-up" aria-hidden="true"></i></button>
+  <button id="chat-open" class="chat-fab" aria-label="Mở chatbot"><i class="ti ti-message-chatbot" aria-hidden="true"></i></button>
+
+  <div id="overlay" class="overlay" hidden></div>
+
+  <aside id="cart" class="panel cart-panel" aria-label="Giỏ hàng">
+    <div class="panel-head">
+      <h2>Giỏ hàng</h2>
+      <button class="close" data-close="cart" aria-label="Đóng"><i class="ti ti-x" aria-hidden="true"></i></button>
+    </div>
+    <div class="ship">
+      <p id="ship-text"></p>
+      <div class="ship-bar"><div id="ship-fill"></div></div>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-foot">
+      <button id="cart-clear" class="btn-clear"><i class="ti ti-trash" aria-hidden="true"></i> Xóa tất cả</button>
+      <div class="subtotal"><span>Tạm tính</span><strong id="subtotal">0đ</strong></div>
+      <button id="checkout-open" class="btn-main">Đặt hàng</button>
+    </div>
+  </aside>
+
+  <aside id="chatbot" class="panel chat-panel" aria-label="Chatbot trợ giúp">
+    <div class="panel-head chat-head">
+      <div class="chat-title-wrap">
+        <h2><i class="ti ti-message-chatbot" aria-hidden="true"></i> Trợ lý Thanh Hóa</h2>
+        <span id="chat-status" class="chat-status">Đang ghi nhớ cuộc trò chuyện</span>
+      </div>
+      <div class="chat-head-actions">
+        <button id="chat-history-btn" class="chat-icon-btn" type="button" title="Lịch sử trò chuyện" aria-label="Lịch sử trò chuyện" hidden><i class="ti ti-history" aria-hidden="true"></i></button>
+        <button id="chat-new-btn" class="chat-icon-btn" type="button" title="Cuộc trò chuyện mới" aria-label="Cuộc trò chuyện mới"><i class="ti ti-message-plus" aria-hidden="true"></i></button>
+        <button class="close" data-close="chatbot" aria-label="Đóng"><i class="ti ti-x" aria-hidden="true"></i></button>
+      </div>
+    </div>
+    <div id="chat-history-drawer" class="chat-history" hidden></div>
+    <div id="chat-body" class="chat-body"></div>
+    <div id="chat-suggest" class="chat-suggest"></div>
+    <form id="chat-form" class="chat-form">
+      <input id="chat-input" type="text" placeholder="Nhập câu hỏi..." autocomplete="off">
+      <button class="btn-main" type="submit">Gửi</button>
+    </form>
+  </aside>
+
+  <div id="modal" class="modal" role="dialog" aria-modal="true" hidden>
+    <div class="modal-box" id="modal-box"></div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="main.js"></script>
+</body>
+</html>
