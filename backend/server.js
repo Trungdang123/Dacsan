@@ -373,7 +373,8 @@ app.use((err, req, res, next) => {
 
 app.listen(PORT, () => {
   console.log(`Server chạy tại http://localhost:${PORT}`);
-  warmup({ withEmbed: rag.hasExternalDocs() })
-    .then(() => console.log("Đã nạp sẵn mô hình AI"))
+  // Chỉ nạp sẵn model chat khi khởi động (BM25 + RRF đã xử lý nhanh không cần nạp bge-m3 vào VRAM lúc mở máy)
+  warmup({ withEmbed: false })
+    .then((m) => console.log(`Đã nạp sẵn mô hình AI${m ? ": " + m : ""}`))
     .catch((e) => console.warn("Chưa nạp được mô hình (Ollama đã chạy chưa?):", e.message));
 });

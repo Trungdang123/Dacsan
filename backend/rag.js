@@ -13,7 +13,15 @@ const DOCS_DIR = path.join(__dirname, "docs");
 let index = null;
 let liveDocChunks = null;
 
-const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+const norm = (s) => String(s || "")
+  .toLowerCase()
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "")
+  .replace(/đ/g, "d")
+  .replace(/\b(bnhiu|bnh|nhiu)\b/g, "bao nhieu")
+  .replace(/\b(ko|k)\b/g, "khong")
+  .replace(/\bdc\b/g, "duoc")
+  .replace(/\bntn\b/g, "nhu the nao");
 
 const STOP = new Set([
   "thanh", "hoa", "mon", "an", "co", "khong", "gia", "bao", "nhieu", "cho", "hoi",
@@ -233,29 +241,29 @@ function cosine(a, b) {
 
 const qCache = new Map();
 
-// Reranking theo tín hiệu nghiệp vụ (khớp tên món, quà biếu, còn hàng, chính sách, ngân sách)
+// Reranking theo thang điểm RRF (~0.0002 - 0.0015 để tinh chỉnh thứ hạng mà không phá vỡ BM25/RRF)
 function rerankBonus(qNorm, c, qTokens) {
   let bonus = 0;
   if (c.type === "product") {
     if (c.titleNorm) {
       const titleToks = tokenize(c.titleNorm);
-      if (titleToks.length >= 2 && titleToks.every((t) => qTokens.includes(t))) bonus += 0.025;
+      if (titleToks.length >= 2 && titleToks.every((t) => qTokens.includes(t))) bonus += 0.0015;
     }
     if (c.meta) {
-      if (/qua bieu|qua tang|hop qua|lam qua/.test(qNorm) && c.meta.HopLamQua) bonus += 0.015;
-      if (c.meta.TonKho > 0) bonus += 0.005;
-      if (/cao cap|sep|doi tac|400k|500k/.test(qNorm) && Number(c.meta.Gia) >= 350000) bonus += 0.022;
+      if (/qua bieu|qua tang|hop qua|lam qua/.test(qNorm) && c.meta.HopLamQua) bonus += 0.0006;
+      if (c.meta.TonKho > 0) bonus += 0.0002;
+      if (/cao cap|sep|doi tac|400k|500k/.test(qNorm) && Number(c.meta.Gia) >= 350000) bonus += 0.0008;
     }
   }
-  if (c.type === "doc" && /ship|giao hang|van chuyen|cod|thanh toan|doi tra|may bay|ky gui|dong lanh|thung xop|qua bieu/.test(qNorm)) {
-    bonus += 0.022;
+  if (c.type === "doc" && /ship|giao hang|van chuyen|cod|thanh toan|doi tra|may bay|ky gui|dong lanh|thung xop|qua bieu|mat khau|kiem tra/.test(qNorm)) {
+    bonus += 0.0012;
   }
   return bonus;
 }
 
 async function search(question, k = 4, productRows = null, options = {}) {
   const qNorm = norm(question);
-  const qExpanded = expandQuery(question);
+  const qExpanded = options.disableExpansion ? qNorm : expandQuery(question);
   const qTokens = tokenize(qExpanded);
   const candidates = buildCandidates(productRows);
   if (!candidates.length) return [];
@@ -270,7 +278,7 @@ async function search(question, k = 4, productRows = null, options = {}) {
   bm25Ranked.forEach((x, r) => rankBm25.set(x.idx, r + 1));
 
   // Chỉ gọi Vector Embedding nếu được yêu cầu hoặc khi BM25 không tìm thấy điểm mạnh và có index vector sẵn
-  let stage = "bm25_rerank";
+  let stage = options.disableRerank ? "bm25_raw" : "bm25_rerank";
   const vecScores = new Array(candidates.length).fill(0);
   const rankVec = new Map();
 
@@ -317,7 +325,7 @@ async function search(question, k = 4, productRows = null, options = {}) {
     const bm = bm25Scores[i];
     const rrfBm = bm > 0 ? 1 / (K_RRF + rankBm25.get(i)) : 0;
     const rrfVec = rankVec.has(i) && vecScores[i] > 0.25 ? 1 / (K_RRF + rankVec.get(i)) : 0;
-    const bonus = rerankBonus(qNorm, c, qTokens);
+    const bonus = options.disableRerank ? 0 : rerankBonus(qNorm, c, qTokens);
     const finalScore = rrfBm + rrfVec + (rrfBm > 0 || rrfVec > 0 ? bonus : 0);
     return {
       source: c.source,

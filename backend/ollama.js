@@ -69,7 +69,7 @@ async function resolveOllamaModel(forceRefresh = false) {
   return activeChatModel;
 }
 
-async function post(path, body, timeoutMs = 45000) {
+async function post(path, body, timeoutMs = 90000) {
   const r = await fetch(HOST + path, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -247,13 +247,16 @@ async function* chatStream(messages, signal, onStats) {
 }
 
 async function warmup({ withEmbed = false } = {}) {
-  if (PROVIDER !== "ollama") return;
+  if (PROVIDER !== "ollama") return null;
   const model = await resolveOllamaModel(true);
-  if (withEmbed) await embed(["khởi động"], 15000);
+  if (withEmbed) {
+    try { await embed(["khởi động"], 30000); } catch { /* bỏ qua nếu embed chậm */ }
+  }
   await post("/api/chat", {
     model, stream: false, keep_alive: KEEP_ALIVE,
     messages: [{ role: "user", content: "ok" }], options: { num_ctx: NUM_CTX, num_predict: 1 },
-  }, 60000);
+  }, 120000);
+  return model;
 }
 
 module.exports = {

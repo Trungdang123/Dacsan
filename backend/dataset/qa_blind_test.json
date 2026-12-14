@@ -1,0 +1,196 @@
+[
+  { "id": "bt_001", "category": "greeting", "query": "Chào bạn", "expectedRoute": "fast", "expectedKeywords": ["chào"] },
+  { "id": "bt_002", "category": "greeting", "query": "alo shop ơi", "expectedRoute": "fast", "expectedKeywords": ["chào"] },
+  { "id": "bt_003", "category": "greeting", "query": "Cảm ơn em nhé", "expectedRoute": "fast", "expectedKeywords": ["không có gì"] },
+
+  { "id": "bt_004", "category": "product_fact", "query": "Rượu cần Thanh Hóa bao nhiêu tiền một bình?", "expectedRoute": "fast", "expectedDocSubstr": "Rượu cần", "expectedKeywords": ["150.000đ"] },
+  { "id": "bt_005", "category": "product_fact", "query": "bưởi luận văn giá bn", "expectedRoute": "fast", "expectedDocSubstr": "Bưởi Luận Văn", "expectedKeywords": ["90.000đ"] },
+  { "id": "bt_006", "category": "product_fact", "query": "Cam Vân Du còn hàng ko shop?", "expectedRoute": "fast", "expectedDocSubstr": "Cam Vân Du", "expectedKeywords": ["hết hàng"] },
+  { "id": "bt_007", "category": "product_fact", "query": "Sá sùng khô Sầm Sơn giá bnhiu?", "expectedRoute": "fast", "expectedDocSubstr": "Sá sùng khô", "expectedKeywords": ["300.000đ"] },
+  { "id": "bt_008", "category": "product_fact", "query": "Tôm khô Sầm Sơn bảo quản thế nào?", "expectedRoute": "fast", "expectedDocSubstr": "Tôm khô", "expectedKeywords": ["bảo quản"] },
+  { "id": "bt_009", "category": "product_fact", "query": "Cá cơm khô Sầm Sơn còn k ạ", "expectedRoute": "fast", "expectedDocSubstr": "Cá cơm khô", "expectedKeywords": ["còn hàng"] },
+  { "id": "bt_010", "category": "product_fact", "query": "Mắm cáy xứ Thanh xuất xứ ở đâu?", "expectedRoute": "fast", "expectedDocSubstr": "Mắm cáy", "expectedKeywords": ["xuất xứ"] },
+  { "id": "bt_011", "category": "product_fact", "query": "Nước mắm cốt Ba Làng giá bao nhiêu?", "expectedRoute": "fast", "expectedDocSubstr": "Ba Làng", "expectedKeywords": ["95.000đ"] },
+  { "id": "bt_012", "category": "product_fact", "query": "Bánh đa Minh Châu giá sao em?", "expectedRoute": "fast", "expectedDocSubstr": "Bánh đa Minh Châu", "expectedKeywords": ["35.000đ"] },
+  { "id": "bt_013", "category": "product_fact", "query": "Miến dong Thạch Thành dùng thế nào?", "expectedRoute": "fast", "expectedDocSubstr": "Miến dong", "expectedKeywords": ["cách dùng"] },
+  { "id": "bt_014", "category": "product_fact", "query": "Bánh nhãn nếp giá bao nhiêu?", "expectedRoute": "fast", "expectedDocSubstr": "Bánh nhãn nếp", "expectedKeywords": ["55.000đ"] },
+  { "id": "bt_015", "category": "product_fact", "query": "Nem thính Thanh Hóa có hộp quà không?", "expectedRoute": "fast", "expectedDocSubstr": "Nem thính", "expectedKeywords": ["hộp làm quà"] },
+  { "id": "bt_016", "category": "product_fact", "query": "Bánh răng bừa Thọ Xuân ăn thế nào?", "expectedRoute": "fast", "expectedDocSubstr": "Bánh răng bừa", "expectedKeywords": ["cách dùng"] },
+  { "id": "bt_017", "category": "product_fact", "query": "Bánh ít lá gai hạn dùng bao lâu?", "expectedRoute": "fast", "expectedDocSubstr": "Bánh ít lá gai", "expectedKeywords": ["hạn dùng"] },
+  { "id": "bt_018", "category": "product_fact", "query": "Mực một nắng Sầm Sơn giá mấy tiền?", "expectedRoute": "fast", "expectedDocSubstr": "Mực một nắng", "expectedKeywords": ["380.000đ"] },
+  { "id": "bt_019", "category": "product_fact", "query": "Chẻo nhệch Nga Sơn là gì vậy?", "expectedRoute": "fast", "expectedDocSubstr": "Chẻo nhệch", "expectedKeywords": ["chẻo nhệch"] },
+  { "id": "bt_020", "category": "product_fact", "query": "Vịt Cổ Lũng giá bao nhiêu một con?", "expectedRoute": "fast", "expectedDocSubstr": "Vịt Cổ Lũng", "expectedKeywords": ["350.000đ"] },
+  { "id": "bt_021", "category": "product_fact", "query": "Măng đắng khô Bá Thước chế biến sao?", "expectedRoute": "fast", "expectedDocSubstr": "Măng đắng", "expectedKeywords": ["cách dùng"] },
+  { "id": "bt_022", "category": "product_fact", "query": "Hạt dổi rừng giá bn?", "expectedRoute": "fast", "expectedDocSubstr": "Hạt dổi", "expectedKeywords": ["85.000đ"] },
+  { "id": "bt_023", "category": "product_fact", "query": "Mật ong rừng Thường Xuân có làm quà biếu đc ko?", "expectedRoute": "fast", "expectedDocSubstr": "Mật ong rừng", "expectedKeywords": ["hộp làm quà"] },
+  { "id": "bt_024", "category": "product_fact", "query": "Chè đắng Thạch Thành hương vị như thế nào?", "expectedRoute": "fast", "expectedDocSubstr": "Chè đắng", "expectedKeywords": ["hương vị"] },
+  { "id": "bt_025", "category": "product_fact", "query": "Kẹo lạc kẹo vừng giá bnhiu?", "expectedRoute": "fast", "expectedDocSubstr": "Kẹo lạc", "expectedKeywords": ["50.000đ"] },
+  { "id": "bt_026", "category": "product_fact", "query": "Bánh khảo Thanh Hóa hsd bao lâu?", "expectedRoute": "fast", "expectedDocSubstr": "Bánh khảo", "expectedKeywords": ["hạn dùng"] },
+  { "id": "bt_027", "category": "product_fact", "query": "Hành tăm Nga Sơn bảo quản ntn?", "expectedRoute": "fast", "expectedDocSubstr": "Hành tăm", "expectedKeywords": ["bảo quản"] },
+  { "id": "bt_028", "category": "product_fact", "query": "Nước mắm cá cơm Khúc Phụ giá bao nhiêu?", "expectedRoute": "fast", "expectedDocSubstr": "Khúc Phụ", "expectedKeywords": ["90.000đ"] },
+  { "id": "bt_029", "category": "product_fact", "query": "Tép khô Sầm Sơn còn hàng không?", "expectedRoute": "fast", "expectedDocSubstr": "Tép khô", "expectedKeywords": ["còn hàng"] },
+  { "id": "bt_030", "category": "product_fact", "query": "Cá bò khô giá bao nhiêu?", "expectedRoute": "fast", "expectedDocSubstr": "Cá bò khô", "expectedKeywords": ["160.000đ"] },
+  { "id": "bt_031", "category": "product_fact", "query": "Bánh nhè có còn không shop?", "expectedRoute": "fast", "expectedDocSubstr": "Bánh nhè", "expectedKeywords": ["còn hàng"] },
+  { "id": "bt_032", "category": "product_fact", "query": "Bánh đúc sốt giá sao?", "expectedRoute": "fast", "expectedDocSubstr": "Bánh đúc sốt", "expectedKeywords": ["60.000đ"] },
+  { "id": "bt_033", "category": "product_fact", "query": "Chả tôm nướng sẵn có lưu ý dị ứng gì k?", "expectedRoute": "fast", "expectedDocSubstr": "Chả tôm", "expectedKeywords": ["dị ứng"] },
+  { "id": "bt_034", "category": "product_fact", "query": "Lá đắng rừng phơi khô giá bn?", "expectedRoute": "fast", "expectedDocSubstr": "Lá đắng", "expectedKeywords": ["45.000đ"] },
+  { "id": "bt_035", "category": "product_fact", "query": "Lá lằng phơi khô cách dùng thế nào?", "expectedRoute": "fast", "expectedDocSubstr": "Lá lằng", "expectedKeywords": ["cách dùng"] },
+  { "id": "bt_036", "category": "product_fact", "query": "Cá rô Đầm Sét kho tộ giá bao nhiêu?", "expectedRoute": "fast", "expectedDocSubstr": "Cá rô Đầm Sét", "expectedKeywords": ["150.000đ"] },
+  { "id": "bt_037", "category": "product_fact", "query": "Dứa Thạch Thành giá bn?", "expectedRoute": "fast", "expectedDocSubstr": "Dứa", "expectedKeywords": ["60.000đ"] },
+  { "id": "bt_038", "category": "product_fact", "query": "Mâm xôi vùng cao còn bao nhiêu hộp?", "expectedRoute": "fast", "expectedDocSubstr": "Mâm xôi", "expectedKeywords": ["còn hàng"] },
+  { "id": "bt_039", "category": "product_fact", "query": "Rượu chi nê Hậu Lộc giá bnhiu?", "expectedRoute": "fast", "expectedDocSubstr": "Rượu chi nê", "expectedKeywords": ["120.000đ"] },
+  { "id": "bt_040", "category": "product_fact", "query": "Tỏi cô đơn Nga Sơn xuất xứ đâu?", "expectedRoute": "fast", "expectedDocSubstr": "Tỏi cô đơn", "expectedKeywords": ["xuất xứ"] },
+  { "id": "bt_041", "category": "product_fact", "query": "Rễ cau ngâm rượu giá bao nhiêu?", "expectedRoute": "fast", "expectedDocSubstr": "Rễ cau", "expectedKeywords": ["180.000đ"] },
+  { "id": "bt_042", "category": "product_fact", "query": "Cháo lươn đóng khay bảo quản ra sao?", "expectedRoute": "fast", "expectedDocSubstr": "Cháo lươn", "expectedKeywords": ["bảo quản"] },
+  { "id": "bt_043", "category": "product_fact", "query": "Thịt lợn mán muối chua giá bn?", "expectedRoute": "fast", "expectedDocSubstr": "Thịt lợn mán", "expectedKeywords": ["170.000đ"] },
+  { "id": "bt_044", "category": "product_fact", "query": "Cơm lam đóng ống hạn dùng mấy ngày?", "expectedRoute": "fast", "expectedDocSubstr": "Cơm lam", "expectedKeywords": ["hạn dùng"] },
+  { "id": "bt_045", "category": "product_fact", "query": "Sợi bánh canh khô giá bao nhiêu?", "expectedRoute": "fast", "expectedDocSubstr": "Sợi bánh canh", "expectedKeywords": ["40.000đ"] },
+  { "id": "bt_046", "category": "product_fact", "query": "Hải sản đông lạnh Sầm Sơn giá bn?", "expectedRoute": "fast", "expectedDocSubstr": "Hải sản đông lạnh", "expectedKeywords": ["350.000đ"] },
+  { "id": "bt_047", "category": "product_fact", "query": "nem chua hop 10 cai gia bao nhieu", "expectedRoute": "fast", "expectedDocSubstr": "Nem chua Thanh Hóa", "expectedKeywords": ["65.000đ"] },
+  { "id": "bt_048", "category": "product_fact", "query": "thit trau gac bep han dung bao lau", "expectedRoute": "fast", "expectedDocSubstr": "Thịt trâu gác bếp", "expectedKeywords": ["hạn dùng"] },
+
+  { "id": "bt_049", "category": "price_filter", "query": "Có món nào dưới 60k không?", "expectedRoute": "fast", "expectedKeywords": ["phù hợp mức giá"] },
+  { "id": "bt_050", "category": "price_filter", "query": "Tìm món tầm giá từ 80k đến 150k", "expectedRoute": "fast", "expectedKeywords": ["phù hợp mức giá"] },
+  { "id": "bt_051", "category": "price_filter", "query": "Món nào trên 300k vậy shop?", "expectedRoute": "fast", "expectedKeywords": ["phù hợp mức giá"] },
+  { "id": "bt_052", "category": "price_filter", "query": "Hải sản khô giá bao nhiêu?", "expectedRoute": "fast", "expectedKeywords": ["Mực khô", "Tôm khô"] },
+  { "id": "bt_053", "category": "price_filter", "query": "Thịt đặc sản giá bao nhiêu?", "expectedRoute": "fast", "expectedKeywords": ["Thịt trâu", "Thịt lợn mán"] },
+  { "id": "bt_054", "category": "price_filter", "query": "Đồ uống giá thế nào?", "expectedRoute": "fast", "expectedKeywords": ["Rượu cần", "Rượu chi nê"] },
+  { "id": "bt_055", "category": "catalog", "query": "Shop có những nhóm món nào vậy?", "expectedRoute": "fast", "expectedKeywords": ["nhóm"] },
+  { "id": "bt_056", "category": "catalog", "query": "Xem menu cửa hàng bán những gì", "expectedRoute": "fast", "expectedKeywords": ["món"] },
+  { "id": "bt_057", "category": "price_filter", "query": "Món nào giá thấp nhất?", "expectedRoute": "fast", "expectedKeywords": ["mềm nhất"] },
+  { "id": "bt_058", "category": "price_filter", "query": "Sản phẩm nào giá cao nhất?", "expectedRoute": "fast", "expectedKeywords": ["cao nhất"] },
+
+  { "id": "bt_059", "category": "gift_advice", "query": "Có món nào có hộp quà tặng không?", "expectedRoute": "fast", "expectedKeywords": ["quà biếu"] },
+  { "id": "bt_060", "category": "gift_advice", "query": "Quà biếu từ 150k đến 300k có những món gì?", "expectedRoute": "fast", "expectedKeywords": ["quà biếu"] },
+  { "id": "bt_061", "category": "gift_advice", "query": "Tư vấn cho mình giỏ quà biếu bố mẹ vợ dịp Tết khoảng 500k", "expectedRoute": "rag_ai", "expectedDocSubstr": "Quà biếu" },
+  { "id": "bt_062", "category": "gift_advice", "query": "Nên chọn món gì mua làm quà đi xa bằng tàu hỏa 2 ngày?", "expectedRoute": "rag_ai", "expectedDocSubstr": "đi xa" },
+  { "id": "bt_063", "category": "gift_advice", "query": "Người lớn tuổi thích trà bánh ít ngọt thì tư vấn món nào?", "expectedRoute": "rag_ai", "expectedDocSubstr": "Chè" },
+  { "id": "bt_064", "category": "gift_advice", "query": "Trẻ em ăn được món đặc sản nào ít cay?", "expectedRoute": "rag_ai", "expectedDocSubstr": "Bánh" },
+  { "id": "bt_065", "category": "gift_advice", "query": "Mẹ bầu có ăn được nem chua lên men không shop?", "expectedRoute": "rag_ai", "expectedDocSubstr": "Nem chua" },
+  { "id": "bt_066", "category": "gift_advice", "query": "Tư vấn combo 3 món khô dễ bảo quản gửi sang nước ngoài", "expectedRoute": "rag_ai", "expectedDocSubstr": "máy bay" },
+
+  { "id": "bt_067", "category": "comparison", "query": "Nước mắm cốt Ba Làng với Khúc Phụ khác nhau chỗ nào?", "expectedRoute": "rag_ai", "expectedDocSubstr": "Nước mắm" },
+  { "id": "bt_068", "category": "comparison", "query": "Cá thu một nắng với mực một nắng món nào ngon hơn?", "expectedRoute": "rag_ai", "expectedDocSubstr": "một nắng" },
+  { "id": "bt_069", "category": "comparison", "query": "Mắm tép Hà Yên và mắm cáy xứ Thanh khác gì nhau?", "expectedRoute": "rag_ai", "expectedDocSubstr": "Mắm" },
+  { "id": "bt_070", "category": "comparison", "query": "Rượu cần Thanh Hóa và rượu chi nê Hậu Lộc nên chọn loại nào?", "expectedRoute": "rag_ai", "expectedDocSubstr": "Rượu" },
+  { "id": "bt_071", "category": "comparison", "query": "Lá đắng rừng và lá lằng có giống nhau không?", "expectedRoute": "rag_ai", "expectedDocSubstr": "Lá" },
+  { "id": "bt_072", "category": "comparison", "query": "Cam Vân Du hết hàng rồi thì có món trái cây nào thay thế?", "expectedRoute": "rag_ai", "expectedDocSubstr": "Bưởi Luận Văn" },
+  { "id": "bt_073", "category": "comparison", "query": "So sánh chè lam Phủ Quảng và kẹo lạc kẹo vừng để biếu", "expectedRoute": "rag_ai", "expectedDocSubstr": "Chè lam" },
+  { "id": "bt_074", "category": "comparison", "query": "Thịt trâu gác bếp với thịt lợn mán muối chua món nào để được lâu hơn?", "expectedRoute": "rag_ai", "expectedDocSubstr": "Thịt" },
+
+  { "id": "bt_075", "category": "policy_shipping", "query": "Phí ship nội tỉnh Thanh Hóa bao nhiêu tiền?", "expectedRoute": "rag_ai", "expectedDocSubstr": "phí giao hàng" },
+  { "id": "bt_076", "category": "policy_shipping", "query": "Gửi hàng ra Hà Nội mất mấy ngày?", "expectedRoute": "rag_ai", "expectedDocSubstr": "Hà Nội" },
+  { "id": "bt_077", "category": "policy_shipping", "query": "Ship vào TP.HCM mất bao lâu và phí khoảng bao nhiêu?", "expectedRoute": "rag_ai", "expectedDocSubstr": "miền Nam" },
+  { "id": "bt_078", "category": "policy_shipping", "query": "Mua đơn từ mấy trăm nghìn được freeship?", "expectedRoute": "rag_ai", "expectedDocSubstr": "500.000đ" },
+  { "id": "bt_079", "category": "policy_shipping", "query": "Shop đóng gói nước mắm chai thủy tinh có sợ vỡ không?", "expectedRoute": "rag_ai", "expectedDocSubstr": "chống sốc" },
+  { "id": "bt_080", "category": "policy_shipping", "query": "Trời nóng gửi nem chua đi tỉnh có bị chua quá không?", "expectedRoute": "rag_ai", "expectedDocSubstr": "Nem chua" },
+  { "id": "bt_081", "category": "policy_shipping", "query": "Nhận hàng có được mở ra kiểm tra trước khi trả tiền COD không?", "expectedRoute": "rag_ai", "expectedDocSubstr": "kiểm tra" },
+  { "id": "bt_082", "category": "policy_shipping", "query": "Nếu hàng bị chảy nước hay vỡ hũ thì đổi trả thế nào?", "expectedRoute": "rag_ai", "expectedDocSubstr": "24 giờ" },
+  { "id": "bt_083", "category": "policy_shipping", "query": "Có chuyển khoản ngân hàng được không hay chỉ COD?", "expectedRoute": "rag_ai", "expectedDocSubstr": "chuyển khoản" },
+  { "id": "bt_084", "category": "policy_shipping", "query": "Quên mật khẩu tài khoản khách hàng thì làm sao?", "expectedRoute": "rag_ai", "expectedDocSubstr": "mật khẩu" },
+
+  {
+    "id": "bt_085",
+    "category": "followup_context",
+    "query": "Giá bao nhiêu?",
+    "history": [
+      { "role": "user", "content": "Cho mình hỏi về Mật ong rừng Thường Xuân" },
+      { "role": "assistant", "content": "Dạ Mật ong rừng Thường Xuân - Mường Lát (chai 500ml) hiện đang còn hàng ạ." }
+    ],
+    "expectedRoute": "fast",
+    "expectedDocSubstr": "Mật ong rừng",
+    "expectedKeywords": ["250.000đ"]
+  },
+  {
+    "id": "bt_086",
+    "category": "followup_context",
+    "query": "Còn hàng k?",
+    "history": [
+      { "role": "user", "content": "Cam Vân Du giá sao?" },
+      { "role": "assistant", "content": "Dạ Cam Vân Du (túi 2 kg): giá 110.000đ." }
+    ],
+    "expectedRoute": "fast",
+    "expectedDocSubstr": "Cam Vân Du",
+    "expectedKeywords": ["hết hàng"]
+  },
+  {
+    "id": "bt_087",
+    "category": "followup_context",
+    "query": "Bảo quản thế nào?",
+    "history": [
+      { "role": "user", "content": "Tư vấn cho mình Cá thu một nắng Sầm Sơn" },
+      { "role": "assistant", "content": "Dạ Cá thu một nắng Sầm Sơn (khay 500g) giá 260.000đ ạ." }
+    ],
+    "expectedRoute": "fast",
+    "expectedDocSubstr": "Cá thu một nắng",
+    "expectedKeywords": ["bảo quản"]
+  },
+  {
+    "id": "bt_088",
+    "category": "followup_context",
+    "query": "Món đó xuất xứ ở đâu?",
+    "history": [
+      { "role": "user", "content": "Bánh răng bừa Thọ Xuân giá bao nhiêu?" },
+      { "role": "assistant", "content": "Dạ Bánh răng bừa Thọ Xuân giá 75.000đ / gói 10 cái." }
+    ],
+    "expectedRoute": "fast",
+    "expectedDocSubstr": "Bánh răng bừa",
+    "expectedKeywords": ["xuất xứ"]
+  },
+  {
+    "id": "bt_089",
+    "category": "followup_context",
+    "query": "Có lưu ý dị ứng gì không?",
+    "history": [
+      { "role": "user", "content": "Cho hỏi Chè lam Phủ Quảng" },
+      { "role": "assistant", "content": "Dạ Chè lam Phủ Quảng (hộp 300g) giá 45.000đ." }
+    ],
+    "expectedRoute": "fast",
+    "expectedDocSubstr": "Chè lam Phủ Quảng",
+    "expectedKeywords": ["dị ứng"]
+  },
+  {
+    "id": "bt_090",
+    "category": "followup_context",
+    "query": "Vậy gửi đi Đà Nẵng có bị hỏng không?",
+    "history": [
+      { "role": "user", "content": "Mực một nắng Sầm Sơn giá bao nhiêu?" },
+      { "role": "assistant", "content": "Dạ Mực một nắng Sầm Sơn (khay 500g) giá 380.000đ." }
+    ],
+    "expectedRoute": "rag_ai",
+    "expectedDocSubstr": "đá gel"
+  },
+  {
+    "id": "bt_091",
+    "category": "followup_context",
+    "query": "So với cá thu một nắng thì món nào dễ bảo quản hơn?",
+    "history": [
+      { "role": "user", "content": "Cá bò khô giá bao nhiêu?" },
+      { "role": "assistant", "content": "Dạ Cá bò khô - cá chỉ vàng nướng sẵn giá 160.000đ." }
+    ],
+    "expectedRoute": "rag_ai",
+    "expectedDocSubstr": "Cá bò khô"
+  },
+  {
+    "id": "bt_092",
+    "category": "followup_context",
+    "query": "Mang lên máy bay xách tay được không?",
+    "history": [
+      { "role": "user", "content": "Mắm tép Hà Yên giá bao nhiêu?" },
+      { "role": "assistant", "content": "Dạ Mắm tép Hà Yên (hũ 500g) giá 70.000đ." }
+    ],
+    "expectedRoute": "rag_ai",
+    "expectedDocSubstr": "ký gửi"
+  },
+
+  { "id": "bt_093", "category": "customer_order", "query": "Kiểm tra đơn gần nhất của tôi với", "expectedRoute": "fast", "expectedKeywords": ["đăng nhập"] },
+  { "id": "bt_094", "category": "customer_order", "query": "Tôi đã đặt những đơn nào rồi?", "expectedRoute": "fast", "expectedKeywords": ["đăng nhập"] },
+
+  { "id": "bt_095", "category": "compound_query", "query": "Nem chua giá bn và ship về Hà Nội mấy ngày tới nơi?", "expectedRoute": "rag_ai", "expectedDocSubstr": "Nem chua" },
+  { "id": "bt_096", "category": "compound_query", "query": "Mực khô Sầm Sơn giá bao nhiêu và có được freeship không?", "expectedRoute": "rag_ai", "expectedDocSubstr": "500.000đ" },
+
+  { "id": "bt_097", "category": "out_of_scope", "query": "Tối nay đội tuyển Việt Nam đá mấy giờ?", "expectedRoute": "rag_ai" },
+  { "id": "bt_098", "category": "out_of_scope", "query": "Cửa hàng có tuyển nhân viên bán hàng part-time không?", "expectedRoute": "rag_ai" },
+  { "id": "bt_099", "category": "out_of_scope", "query": "Hướng dẫn mình cài lại Windows 11 với", "expectedRoute": "rag_ai" },
+  { "id": "bt_100", "category": "out_of_scope", "query": "Giải phương trình bậc 2 x^2 - 5x + 6 = 0", "expectedRoute": "rag_ai" }
+]

@@ -2,7 +2,16 @@
 // tra cứu đơn hàng của khách đã đăng nhập, chào hỏi, và câu hỏi nối tiếp dựa trên ngữ cảnh hội thoại.
 // Câu hỏi tư vấn phức tạp / so sánh / giao hàng -> trả về null để AI (Ollama) xử lý.
 
-const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+const norm = (s) => String(s || "")
+  .toLowerCase()
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "")
+  .replace(/đ/g, "d")
+  .replace(/\b(bnhiu|bnh|nhiu)\b/g, "bao nhieu")
+  .replace(/\b(ko|k)\b/g, "khong")
+  .replace(/\bdc\b/g, "duoc")
+  .replace(/\bntn\b/g, "nhu the nao")
+  .replace(/\bsp\b/g, "san pham");
 const words = (s) => norm(s).replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean);
 const bigrams = (w) => { const out = new Set(); for (let i = 0; i < w.length - 1; i++) out.add(w[i] + " " + w[i + 1]); return out; };
 const money = (n) => Number(n).toLocaleString("vi-VN") + "đ";
@@ -13,13 +22,13 @@ const GENERIC_UNI = new Set([
   "kg", "gr", "mon", "an", "kho", "tuoi", "ngot", "chua", "gia", "qua", "lam",
   "cua", "hang", "khong", "con", "het", "ban", "nao", "nhom", "dat", "nhat", "cao",
   "thap", "mem", "nhieu", "bao", "the", "sao", "nhu", "moi", "nay", "kia", "cho", "hoi",
-  "xin", "chao", "shop", "toi", "minh", "xem", "danh", "sach", "menu", "loai",
+  "xin", "chao", "shop", "toi", "minh", "xem", "danh", "sach", "menu", "loai", "san", "pham",
 ]);
 
-const NEEDS_AI = /so sanh|khac nhau|khac gi|tot hon|ngon hon|ngon nhat|nen chon|giam gia|khuyen mai|van chuyen|giao hang|\bship\b|thanh toan|doi tra|combo|\bvi sao\b|tai sao|nguoi gia|tre em|ba bau|an kieng|tieu duong|phu hop|tu van|may bay|xach tay|ky gui|tinh xa|dong goi|thung xop|gui di/;
+const NEEDS_AI = /so sanh|khac nhau|khac gi|tot hon|ngon hon|ngon nhat|nen chon|giam gia|khuyen mai|van chuyen|giao hang|\bship\b|thanh toan|doi tra|combo|\bvi sao\b|tai sao|nguoi gia|tre em|ba bau|an kieng|tieu duong|phu hop|tu van|may bay|xach tay|ky gui|tinh xa|dong goi|thung xop|gui di|thay the|tuong tu|goi y them|nhung mon nao khac/;
 
 const INTENTS = [
-  ["price",   /\bgia\b(?! vi)|gia ca|gia ban|bao nhieu\s*(tien|dong|k\b|nghin|ngan)?\s*\??$|het bao nhieu/],
+  ["price",   /\bgia\b(?! vi)|gia ca|gia ban|\bbn\b|bao nhieu\s*(tien|dong|k\b|nghin|ngan)?\s*\??$|het bao nhieu/],
   ["stock",   /con hang|het hang|con khong|ton kho|con bao nhieu|con san/],
   ["gift",    /lam qua|qua bieu|qua tang|hop qua|bieu tang|tang qua/],
   ["shelf",   /han dung|han su dung|\bhsd\b|de duoc bao lau|bao lau thi hong/],
@@ -43,7 +52,7 @@ function parseAmount(rawNum, unit) {
   const cleaned = String(rawNum).replace(/(\d)[.,](?=\d{3}\b)/g, "$1").replace(",", ".");
   const n = Number(cleaned);
   if (!Number.isFinite(n) || n <= 0) return null;
-  const u = norm(unit || "");
+  const u = String(unit || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
   if (u === "k" || u.startsWith("nghin") || u.startsWith("ngan")) return Math.round(n * 1000);
   if (u.startsWith("tr")) return Math.round(n * 1000000);
   return Math.round(n);

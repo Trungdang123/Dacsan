@@ -8,7 +8,9 @@
     "setup": "node setup-ai.js",
     "ingest": "node ingest.js",
     "admin": "node create-admin.js",
-    "eval": "node eval.js"
+    "eval": "node eval.js",
+    "eval:blind": "node eval.js --blind",
+    "eval:all": "node eval.js --all"
   },
   "keywords": [],
   "author": "",
